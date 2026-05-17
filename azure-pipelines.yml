@@ -22,7 +22,7 @@ steps:
     goals: 'package'
 - task: CopyFiles@2
   inputs:
-    Contents: '**/*.war'
+    Contents: 'webapp/target/*.war'
     TargetFolder: '$(build.artifactsstagingdirectory)'
 - task: PublishBuildArtifacts@1
   inputs:
