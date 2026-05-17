@@ -13,17 +13,19 @@ steps:
 - task: Maven@3
   inputs:
     mavenPomFile: 'pom.xml'
-    mavenOptions: '-Xmx3072m'
-    javaHomeOption: 'JDKVersion'
-    jdkVersionOption: '1.11'
-    jdkArchitectureOption: 'x64'
-    publishJUnitResults: true
-    testResultsFiles: '**/surefire-reports/TEST-*.xml'
-    goals: 'package'
+    goals: 'clean package'
+
+- script: |
+    echo "Listing WAR files"
+    find $(System.DefaultWorkingDirectory) -name "*.war"
+  displayName: 'Debug WAR location'
+
 - task: CopyFiles@2
   inputs:
+    SourceFolder: '$(System.DefaultWorkingDirectory)'
     Contents: 'webapp/target/*.war'
-    TargetFolder: '$(build.artifactsstagingdirectory)'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
 - task: PublishBuildArtifacts@1
   inputs:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
